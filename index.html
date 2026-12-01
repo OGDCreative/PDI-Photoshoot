@@ -48,7 +48,7 @@ h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 header.top { background: var(--sheet); border-bottom: 1px solid var(--rule); }
-.top-inner { max-width: 1180px; margin: 0 auto; padding: 28px 20px 22px; display: grid; gap: 18px; }
+.top-inner { max-width: 1760px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 48px) 22px; display: grid; gap: 18px; }
 .eyebrow { font: 500 12px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
 .lede { color: var(--muted); max-width: 62ch; margin: 0; }
@@ -58,7 +58,7 @@ h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -.02em
 .slate dt { font: 500 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin-bottom: 6px; }
 .slate dd { margin: 0; font-weight: 600; }
 
-.wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; display: grid; grid-template-columns: 190px 1fr; gap: 32px; align-items: start; }
+.wrap { max-width: 1760px; margin: 0 auto; padding: 24px clamp(16px, 3vw, 48px) 64px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(20px, 2.5vw, 40px); align-items: start; }
 nav.side { position: sticky; top: 16px; display: grid; gap: 2px; }
 nav.side a { text-decoration: none; color: var(--muted); padding: 7px 10px; border-radius: 6px; font-weight: 500; font-size: 14px; display: flex; justify-content: space-between; }
 nav.side a span { font: 12px var(--font-mono); opacity: .7; }
@@ -66,8 +66,7 @@ nav.side a:hover { background: var(--sheet); color: var(--ink); }
 nav.side a.on { background: var(--accent-soft); color: var(--accent); }
 main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; min-width: 0; }
 section.card, .wardrow > div { min-width: 0; }
-tr.refrow td .refs { max-width: calc(100vw - 340px); }
-@media (max-width: 820px) { tr.refrow td .refs { max-width: calc(100vw - 64px); } }
+.refs { contain: inline-size; }
 
 section.card { background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 22px 24px; scroll-margin-top: 16px; }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
@@ -178,6 +177,18 @@ td.time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; whi
 .chip { font-size:13px; border:1px solid var(--rule); border-radius:99px; padding:4px 10px; }
 footer { color: var(--muted); font-size: 13px; text-align: center; padding: 0 20px 40px; }
 
+@media (max-width: 640px) {
+  #sl-body thead { display: none; }
+  #sl-body table, #sl-body tbody { display: block; }
+  #sl-body tr { display: block; }
+  #sl-body tr.shot { display: grid; grid-template-columns: auto auto 1fr; gap: 6px 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  #sl-body tr.shot td { padding: 0; border: 0; }
+  #sl-body tr.shot td:nth-child(4), #sl-body tr.shot td:nth-child(5) { grid-column: 1 / -1; }
+  #sl-body tr.shot td:nth-child(3) { justify-self: start; }
+  #sl-body tr.blockrow td, #sl-body tr.sizerow td, #sl-body tr.noterow td, #sl-body tr.refrow td { display: block; }
+  .castcell { min-width: 0; }
+  .lightbox { grid-template-columns: 36px 1fr 36px; padding: 16px 4px; }
+}
 @media (max-width: 820px) {
   .wrap { grid-template-columns: 1fr; gap: 16px; }
   nav.side { position: static; display: flex; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
@@ -561,7 +572,7 @@ function renderShots() {
     let lastSize = null;
     shots.forEach(x => { total++; if (x[3] === "Video") nv++;
       if (x[4] && x[4] !== lastSize) { lastSize = x[4]; body += `<tr class="sizerow"><td colspan="5">${esc(x[4])}</td></tr>`; }
-      body += `<tr><td><span class="mono">${String(numbers.get(x)).padStart(2, "0")}</span></td><td><span class="media ${x[3].toLowerCase()}">${x[3]}</span></td><td>${pri(x[0])}</td><td>${esc(x[1])}${(P.assign[x[1]] || {}).note ? `<div class="shotnote">${esc(P.assign[x[1]].note)}</div>` : ""}</td><td>${castCell(x)}</td></tr>`; });
+      body += `<tr class="shot"><td><span class="mono">${String(numbers.get(x)).padStart(2, "0")}</span></td><td><span class="media ${x[3].toLowerCase()}">${x[3]}</span></td><td>${pri(x[0])}</td><td>${esc(x[1])}${(P.assign[x[1]] || {}).note ? `<div class="shotnote">${esc(P.assign[x[1]].note)}</div>` : ""}</td><td>${castCell(x)}</td></tr>`; });
   });
   document.getElementById("sl-count").textContent = (slP === "All talent" ? "" : `${fullName(slP)} is in `) + `${total} shots · ${total - nv} photo · ${nv} video`;
   if (!total) body = `<tr><td colspan="5" class="sec-note">No shots match these filters.</td></tr>`;
