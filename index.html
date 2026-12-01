@@ -85,6 +85,14 @@ tr.blockrow td > * { margin-right: 12px; }
 tr.blockrow .mono { color: var(--accent); font-weight: 500; }
 tbody tr.blockrow:not(:first-child) td { border-top: 10px solid var(--sheet); }
 tr.sizerow td { font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 14px 0 6px; border-bottom: 1px solid var(--rule); }
+.castcell { display: flex; flex-wrap: wrap; gap: 4px; min-width: 210px; }
+.castchip { display: inline-flex; align-items: baseline; gap: 5px; font-size: 11px; color: var(--muted); border: 1px solid var(--rule); border-radius: 99px; padding: 3px 8px 3px 4px; white-space: nowrap; }
+.castchip b { font-size: 12.5px; font-weight: 600; color: var(--ink); background: var(--paper); border-radius: 99px; padding: 1px 7px; }
+.castchip.drv b, .castchip.emp b { background: var(--accent-soft); color: var(--accent); }
+.castchip.cus b { background: var(--warn-bg); color: var(--warn); }
+.castchip.bg { border-style: dashed; }
+.castchip.me { border-color: var(--ink); }
+.shotnote { margin-top: 4px; font-size: 13px; color: var(--warn); }
 tr.noterow td { padding: 10px 0 2px; border-bottom: 0; }
 .note { display: inline-block; font-size: 14px; background: var(--warn-bg); color: var(--ink); border-left: 3px solid var(--warn); padding: 7px 12px; border-radius: 0 6px 6px 0; }
 tr.refrow td { padding: 10px 0 14px; }
@@ -204,7 +212,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 0 20
    Priority values: 1, 2, 3 (3 = lowest)
    ============================================================ */
 const P = {
-  updated: "Nov 30, 2026",
+  updated: "Dec 1, 2026",
   slate: [
     ["Client", "PDI"],
     ["Agency", "Ammunition"],
@@ -262,8 +270,44 @@ const P = {
     "Slat Wall": ["Slat Wall", "12:45 PM", "2:40 PM"],
     "Will Call": ["Will Call", "3:30 PM", "4:40 PM"]
   },
+  shotNote: "Looking for a variety of vertical and horizontal frames.",
   blockNotes: {
-    "Trucks": "Wardrobe: talent in a T-shirt or quarter-zip."
+    "Trucks": "Wardrobe: talent in a T-shirt or quarter-zip.",
+    "Slat Wall": "A lot of shots in this block. Time can come out of here if needed."
+  },
+  /* Talent per shot, from the B2B Production Shot List – Talent Selections.
+     d = driver, e = employee, c = customer, bg = background */
+  assign: {
+    "Medium wide: driver getting into the truck and closing the door": {"d": "Caleb", "note": "Need to get the pickup truck as well. Driver will try both the quarter-zip and T-shirt looks."},
+    "Medium: driver using his iPad in the cab": {"d": "Caleb"},
+    "Driver standing outside the 26′ box truck, door logo visible": {"d": "Caleb"},
+    "Driver in the truck using an iPad or clipboard": {"d": "Caleb"},
+    "Driver about to step into the truck": {"d": "Caleb"},
+    "Driver’s reflection in the side mirror, if the angle works": {"d": "Caleb"},
+    "Tentative: driver with clipboard checking off a list": {"d": "Caleb"},
+    "Wide: truck driving away, logo visible (base for AI drive-off)": {"d": "Caleb"},
+    "Wide of counter: employee with customer plus 1–2 other customers shopping": {"e": "Costa", "c": "Byron", "bg": ["Casey", "Javier"]},
+    "Wide: customer walks up, employee and customer interacting": {"e": "Costa", "c": "Byron", "bg": ["Casey", "Javier"]},
+    "PDI employee helping customer at the counter: talking": {"e": "Javier", "c": "Casey", "bg": ["Byron", "Costa"]},
+    "Alternate angle: from behind the counter toward the customer": {"e": "Javier", "c": "Casey", "bg": ["Byron", "Costa"]},
+    "PDI employee at the computer alone": {"e": "Costa"},
+    "PDI employee straightening product on the wall behind the counter": {"e": "Javier"},
+    "Employee and customer looking at a brochure or notepad": {"e": "Casey", "c": "Byron"},
+    "Medium close: employee helping customer, smiling": {"e": "Caleb", "c": "Javier"},
+    "Medium close reverse: customer smiling, says thank you, walks away": {"e": "Caleb", "c": "Javier"},
+    "Exchanging supplies (for Order Pick-Up use)": {"e": "Costa", "c": "Byron", "bg": ["Casey", "Javier"]},
+    "Wide: employee stocking the product wall": {"e": "Casey"},
+    "Close up: employee examining a product": {"e": "Byron"},
+    "PDI employee straightening or stocking product on the wall": {"e": "Casey"},
+    "Employee and customer at the slat wall discussing product options": {"e": "Javier", "c": "Caleb"},
+    "Customer grabbing product off the slat wall: wide": {"c": "Costa"},
+    "Customer grabbing product off the slat wall: close up": {"c": "Costa"},
+    "Customer picking up or looking at product on the gondola": {"c": "Caleb"},
+    "Customer shopping": {"c": "Byron", "bg": ["Javier", "Caleb"]},
+    "PDI warehouse employee posing in an aisle, stock-photo style": {"e": "Javier", "bg": ["Byron", "Caleb"]},
+    "Wide: Will Call counter, employee interacting with customer": {"e": "Byron", "c": "Casey", "bg": ["Javier", "Caleb"]},
+    "Medium: employee smiling at customer in the same scene": {"e": "Byron", "c": "Casey", "bg": ["Javier", "Caleb"]},
+    "PDI employee at the Will Call counter helping a customer, multiple angles": {"e": "Javier", "c": "Costa", "bg": ["Byron", "Caleb"]}
   },
   refs: {
     "Trucks": ["img/trucks-C3A8389.jpg", "img/trucks-C3A8390.jpg", "img/trucks-C3A8392.jpg", "img/trucks-C3A8396.jpg", "img/trucks-C3A8397.jpg", "img/trucks-C3A8398.jpg", "img/trucks-C3A8400.jpg", "img/trucks-C3A8402.jpg"],
@@ -283,7 +327,7 @@ const P = {
       [1, "Wide: truck driving away, logo visible (base for AI drive-off)", "Driver", "Video"]
     ],
     "Main Counter": [
-      [3, "Wide shots without people (can be done with AI + photos)", "None", "Video", "Wide"],
+      [2, "Wide shots without people (can be done with AI + photos)", "None", "Video", "Wide"],
       [3, "Wide of branch interior with clean, stocked shelves. Multiple angles and walls; include branding if it looks good", "None", "Photo", "Wide"],
       [1, "Wide of counter: employee with customer plus 1–2 other customers shopping", "3+", "Photo", "Wide"],
       [1, "Wide: customer walks up, employee and customer interacting", "Employee + customer", "Video", "Wide"],
@@ -375,6 +419,7 @@ const P = {
   docs: [
     ["PDI 2026 Talent, Wardrobe & Photography v2", "Ammunition · 13 pp · talent wardrobe selections, customer looks", "confirmed"],
     ["PDI 2026 Wardrobe and Photography Recos (v1)", "Ammunition · 17 pp · photographer, wardrobe, casting", "confirmed"],
+    ["PDI B2B Production Shot List – Talent Selections", "Ammunition · 1 p · cast and role for every shot", "confirmed"],
     ["PDI B2B Shot List", "Ammunition · Google Slides · video priorities + reference images", "confirmed", "https://docs.google.com/presentation/d/12EkScJ4FWiiC2CxMEgMLQumo0mk2AJUM-dQxEFDwAeg/edit?slide=id.g3d282e93741_0_3298#slide=id.g3d282e93741_0_3298"],
     ["Photoshoot Trade Shot List v3", "PDI · 6 pp · Lawrenceville stills", "confirmed"],
     ["Shoot schedule / call sheet", "Ammunition", "tbd"],
@@ -422,9 +467,11 @@ const sections = [
   ["shot-list", "Shot list", () => {
     const keys = ["All", ...Object.keys(P.shotGroups)];
     return `<div class="tabs" role="group" aria-label="Filter by location">${keys.map((k, i) => `<button type="button" id="sl-${i}" data-g="${esc(k)}" aria-pressed="${i === 0}">${esc(k)}</button>`).join("")}</div>
-      <div class="tabs" role="group" aria-label="Filter by type">${["All types","Photo","Video"].map((k,i)=>`<button type="button" id="st-${i}" data-t="${k}" aria-pressed="${i===0}">${k}</button>`).join("")}<span class="sec-note" id="sl-count" style="align-self:center;margin-left:6px"></span></div>
+      <div class="tabs" role="group" aria-label="Filter by type">${["All types","Photo","Video"].map((k,i)=>`<button type="button" id="st-${i}" data-t="${k}" aria-pressed="${i===0}">${k}</button>`).join("")}</div>
+      <div class="tabs" role="group" aria-label="Filter by talent">${["All talent", ...P.cast.slice().sort((a, b) => a.no - b.no).map(c => c.name.split(" ")[0])].map((k, i) => `<button type="button" id="sp-${i}" data-p="${k}" aria-pressed="${i === 0}">${k}</button>`).join("")}<span class="sec-note" id="sl-count" style="align-self:center;margin-left:6px"></span></div>
+      <div class="callout" style="margin:4px 0 12px">${esc(P.shotNote)}</div>
       <div id="sl-body"></div>
-      <p class="sec-note" style="margin:12px 0 0">Shots are numbered in shooting order and grouped by time block. Click a scout photo to enlarge it. Photo shots come from the Trade Shot List v3; video shots come from the B2B Shot List. P1 = top priority, P3 = lowest.</p>`;
+      <p class="sec-note" style="margin:12px 0 0">Shots are numbered in shooting order and grouped by time block. Cast shows who is in each shot and the role they play. Click a scout photo to enlarge it. Photo shots come from the Trade Shot List v3; video shots come from the B2B Shot List. P1 = top priority, P3 = lowest.</p>`;
   }],
   ["locations", "Locations", () => `
     <div class="callout" style="margin-bottom:14px"><strong>PDI Lawrenceville Branch</strong><br><a href="https://www.google.com/maps/search/1025+Old+Norcross+Rd,+Lawrenceville,+GA+30046,+USA">1025 Old Norcross Rd, Lawrenceville, GA 30046</a><br><span class="sec-note">Parking and load-in details TBD.</span></div>
@@ -487,34 +534,45 @@ document.getElementById("main").innerHTML = sections.map(([id, label, fn]) => `
   </section>`).join("");
 document.getElementById("footer").textContent = `Last updated ${P.updated} · Sources: Ammunition wardrobe & photography recos, B2B shot list, PDI trade shot list v3.`;
 
-let slG = "All", slT = "All types";
+let slG = "All", slT = "All types", slP = "All talent";
+const fullName = first => (P.cast.find(c => c.name.split(" ")[0] === first) || { name: first }).name;
+const inShot = (x, who) => { const a = P.assign[x[1]]; return !!a && [a.d, a.e, a.c, ...(a.bg || [])].includes(who); };
+function castCell(x) {
+  const a = P.assign[x[1]];
+  if (!a) return `<span class="sec-note">${esc(x[2])}</span>`;
+  const chip = (n, role, cls) => `<span class="castchip ${cls}${n === slP ? " me" : ""}" title="${esc(fullName(n))} · ${role}"><b>${esc(n)}</b>${role}</span>`;
+  return `<div class="castcell">${a.d ? chip(a.d, "Driver", "drv") : ""}${a.e ? chip(a.e, "Employee", "emp") : ""}${a.c ? chip(a.c, "Customer", "cus") : ""}${(a.bg || []).map(n => chip(n, "Background", "bg")).join("")}</div>`;
+}
 function renderShots() {
   const groups = Object.entries(P.shotGroups).filter(([g]) => slG === "All" || g === slG);
   let n = 0, total = 0, nv = 0, body = "";
   const numbers = new Map(); let k = 0;
   Object.entries(P.shotGroups).forEach(([g, list]) => list.forEach(x => numbers.set(x, ++k)));
   groups.forEach(([g, list]) => {
-    const shots = list.filter(x => slT === "All types" || x[3] === slT);
+    const shots = list.filter(x => (slT === "All types" || x[3] === slT) && (slP === "All talent" || inShot(x, slP)));
     if (!shots.length) return;
     const b = P.blocks[g] || [g, "TBD", "TBD"];
     const time = b[1] === "TBD" ? '<span class="placeholder">Time TBD</span>' : `${b[1]} – ${b[2]}`;
-    body += `<tr class="blockrow"><td colspan="6"><span class="mono">${time}</span><strong>${esc(b[0])}</strong><span class="sec-note">${shots.length} shot${shots.length > 1 ? "s" : ""}</span></td></tr>`;
+    body += `<tr class="blockrow"><td colspan="5"><span class="mono">${time}</span><strong>${esc(b[0])}</strong><span class="sec-note">${shots.length} shot${shots.length > 1 ? "s" : ""}</span></td></tr>`;
     const note = (P.blockNotes || {})[g];
-    if (note) body += `<tr class="noterow"><td colspan="6"><span class="note">${esc(note)}</span></td></tr>`;
+    if (note) body += `<tr class="noterow"><td colspan="5"><span class="note">${esc(note)}</span></td></tr>`;
     const refs = (P.refs || {})[g] || [];
-    if (refs.length) body += `<tr class="refrow"><td colspan="6"><div class="refs-label">Scout references · ${refs.length} photo${refs.length > 1 ? "s" : ""}</div><div class="refs">${refs.map((r, i) => `<button type="button" class="ref" data-rg="${esc(g)}" data-i="${i}" aria-label="Open ${esc(b[0])} reference ${i + 1}"><img src="${r}" alt="${esc(b[0])} scout reference ${i + 1}" loading="lazy"></button>`).join("")}</div></td></tr>`;
+    if (refs.length) body += `<tr class="refrow"><td colspan="5"><div class="refs-label">Scout references · ${refs.length} photo${refs.length > 1 ? "s" : ""}</div><div class="refs">${refs.map((r, i) => `<button type="button" class="ref" data-rg="${esc(g)}" data-i="${i}" aria-label="Open ${esc(b[0])} reference ${i + 1}"><img src="${r}" alt="${esc(b[0])} scout reference ${i + 1}" loading="lazy"></button>`).join("")}</div></td></tr>`;
     let lastSize = null;
     shots.forEach(x => { total++; if (x[3] === "Video") nv++;
-      if (x[4] && x[4] !== lastSize) { lastSize = x[4]; body += `<tr class="sizerow"><td colspan="6">${esc(x[4])}</td></tr>`; }
-      body += `<tr><td><span class="mono">${String(numbers.get(x)).padStart(2, "0")}</span></td><td><span class="media ${x[3].toLowerCase()}">${x[3]}</span></td><td>${pri(x[0])}</td><td>${esc(x[1])}</td><td>${esc(g)}</td><td>${esc(x[2])}</td></tr>`; });
+      if (x[4] && x[4] !== lastSize) { lastSize = x[4]; body += `<tr class="sizerow"><td colspan="5">${esc(x[4])}</td></tr>`; }
+      body += `<tr><td><span class="mono">${String(numbers.get(x)).padStart(2, "0")}</span></td><td><span class="media ${x[3].toLowerCase()}">${x[3]}</span></td><td>${pri(x[0])}</td><td>${esc(x[1])}${(P.assign[x[1]] || {}).note ? `<div class="shotnote">${esc(P.assign[x[1]].note)}</div>` : ""}</td><td>${castCell(x)}</td></tr>`; });
   });
-  document.getElementById("sl-count").textContent = `${total} shots · ${total - nv} photo · ${nv} video`;
-  document.getElementById("sl-body").innerHTML = `<div class="tbl-wrap"><table><thead><tr>${["#", "Type", "Pri", "Shot", "Location", "Talent"].map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
+  document.getElementById("sl-count").textContent = (slP === "All talent" ? "" : `${fullName(slP)} is in `) + `${total} shots · ${total - nv} photo · ${nv} video`;
+  if (!total) body = `<tr><td colspan="5" class="sec-note">No shots match these filters.</td></tr>`;
+  document.getElementById("sl-body").innerHTML = `<div class="tbl-wrap"><table><thead><tr>${["#", "Type", "Pri", "Shot", "Cast"].map(c => `<th>${c}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`;
   document.querySelectorAll("#shot-list [data-g]").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === slG));
   document.querySelectorAll("#shot-list [data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === slT));
+  document.querySelectorAll("#shot-list [data-p]").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === slP));
 }
 document.querySelectorAll("#shot-list [data-g]").forEach(b => b.addEventListener("click", () => { slG = b.dataset.g; renderShots(); }));
 document.querySelectorAll("#shot-list [data-t]").forEach(b => b.addEventListener("click", () => { slT = b.dataset.t; renderShots(); }));
+document.querySelectorAll("#shot-list [data-p]").forEach(b => b.addEventListener("click", () => { slP = b.dataset.p; renderShots(); }));
 renderShots();
 
 const lb = document.createElement("div");
