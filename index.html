@@ -125,6 +125,28 @@ tr.refrow td { padding: 10px 0 14px; }
 .box.persona { grid-template-columns: 96px 1fr; gap: 14px; align-items: start; }
 .personaimg img { width: 96px; height: 150px; object-fit: contain; background: #fff; }
 @media (max-width: 640px) { .wardrow { grid-template-columns: 1fr; } }
+.approved { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-weight: 500; margin-bottom: 12px; }
+.palette { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.sw { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; }
+.sw i, .colorchip i, .swatchdot, .cdot { display: inline-block; width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgba(0,0,0,.15); }
+.swatchdot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin: 0 4px 0 8px; vertical-align: 0; }
+.cdot { width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+.wardperson { border: 1px solid var(--rule); border-radius: 10px; padding: 14px; display: grid; gap: 12px; }
+.wardhead { display: flex; align-items: center; gap: 12px; }
+.wardhead h3 { font-size: 17px; }
+.wardhead .mini { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+.colorchip { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; font: 500 12px var(--font-mono); border: 1px solid var(--rule); border-radius: 99px; padding: 5px 10px; white-space: nowrap; }
+.looks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.look { background: var(--paper); border-radius: 8px; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.lookkind { font: 600 11px/1 var(--font-mono); text-transform: uppercase; letter-spacing: .07em; padding: 5px 8px; border-radius: 4px; }
+.lookkind.employee { background: var(--accent-soft); color: var(--accent); }
+.lookkind.customer { background: var(--warn-bg); color: var(--warn); }
+.lookdesc { margin: 0; font-weight: 500; }
+.lookalt { margin: 0; font-size: 13px; color: var(--muted); }
+.lookalt span { font: 700 10px/1 var(--font-mono); background: #b5232b; color: #fff; padding: 2px 5px; border-radius: 3px; margin-right: 6px; vertical-align: 1px; }
+.ref.lookimg { width: 100%; cursor: zoom-in; }
+.ref.lookimg img, .ref.ward.lookimg img { width: 100%; height: auto; max-height: 240px; object-fit: contain; background: #fff; }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14px; }
 .castward { border-top: 1px solid var(--rule); padding-top: 8px; display: grid; gap: 4px; font-size: 13px; }
 .castward p { margin: 0; }
 .castward .supplied { color: var(--accent); font-weight: 500; }
@@ -223,7 +245,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 0 20
    Priority values: 1, 2, 3 (3 = lowest)
    ============================================================ */
 const P = {
-  updated: "Dec 2, 2026",
+  updated: "Dec 4, 2026",
   slate: [
     ["Client", "PDI"],
     ["Agency", "Ammunition"],
@@ -283,7 +305,7 @@ const P = {
   },
   shotNote: "Looking for a variety of vertical and horizontal frames.",
   blockNotes: {
-    "Trucks": "Wardrobe: talent in a T-shirt or quarter-zip.",
+    "Trucks": "Wardrobe: Caleb in a charcoal PDI shirt or quarter-zip, khaki utility pants and work boots. Navy is the alternate.",
     "Slat Wall": "A lot of shots in this block. Time can come out of here if needed."
   },
   /* Talent per shot, from the B2B Production Shot List – Talent Selections.
@@ -377,59 +399,68 @@ const P = {
     ["Camera", "Photographer", "Scott Lowden", "confirmed"],
     ["Camera", "Digital Tech", "David Morico", "confirmed"],
     ["Lighting", "Gaffer", "Morgan Cooper", "confirmed"],
-    ["Grip", "Key Grip", "Dan Slemons", "confirmed"],
+    ["Grip", "Key Grip", "Mike Cosky", "confirmed"],
     ["Wardrobe", "Wardrobe", "April Davis", "confirmed"],
     ["Makeup", "Makeup", "Jamillah Simmons", "confirmed"]
   ],
   photographerNote: "Chosen for his wide body of corporate candid work. He suits capturing talent and PDI employees in a range of poses, conversations and actions, and can suggest ways to get the most out of the shoot window.",
   talent: [
-    ["Talent 1", "Service / retail man", "20s Caucasian male. Facial hair optional, neatly trimmed.", "Costa Johnson", "confirmed"],
-    ["Talent 2", "Service / retail woman", "20s Black woman.", "Casey Nia Wortham", "confirmed"],
-    ["Talent 3", "Service / retail man", "30s–40s Hispanic male. Facial hair optional, neatly trimmed.", "Javier Vazquez Jr.", "confirmed"],
-    ["Talent 4", "Warehouse / truck driver", "30s–40s Caucasian male.", "Caleb McCoy", "confirmed"],
-    ["Talent 5", "Customer", "Contractor I look.", "Byron John", "confirmed"]
+    ["Talent 1", "Service / retail", "20s Caucasian male. Facial hair optional, neatly trimmed.", "Costa Johnson", "confirmed"],
+    ["Talent 2", "Service / retail", "20s Black woman.", "Casey Nia Wortham", "confirmed"],
+    ["Talent 3", "Service / retail", "30s–40s Hispanic male. Facial hair optional, neatly trimmed.", "Javier Vazquez Jr.", "confirmed"],
+    ["Talent 4", "Warehouse / driver", "30s–40s Caucasian male.", "Caleb McCoy", "confirmed"],
+    ["Talent 5", "Customer + employee", "Plays both customer and employee.", "Byron John", "confirmed"]
   ],
   cast: [
-    { no: 1, name: "Costa Johnson", wardRef: "serviceMen", role: "Service / retail", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-costa.jpg", profile: "https://resumes.breakdownexpress.com/1718614-5393547?email=594cbbdb-54c4-4588-8e2c-7e3162987c38",
-      wardrobe: "Dark business-casual jeans, khakis or Dockers-style pants, PDI shirt, clean athletic or casual shoes in a neutral color. Bring jeans and casual pant options.", supplied: "PDI shirt" },
-    { no: 2, name: "Casey Nia Wortham", wardRef: "serviceWomen", role: "Service / retail", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-casey.jpg", profile: "https://resumes.breakdownexpress.com/1357750-4437767?email=04672856-691f-433e-af6f-56a465b73208",
-      wardrobe: "Dark business-casual jeans, khakis or Dockers-style pants, PDI shirt or conservative solid-color blouse, clean athletic or casual shoes in a neutral color. Bring jeans and casual pant options.", supplied: "PDI shirt" },
-    { no: 3, name: "Javier Vazquez Jr.", wardRef: "serviceMen", role: "Service / retail", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-javier.jpg", profile: "https://resumes.breakdownexpress.com/1212602-4724468?email=2c7f3a62-7f06-4f8a-95be-1ce788600162",
-      wardrobe: "Dark business-casual jeans, khakis or Carhartt-style pants, PDI shirt, clean athletic or casual shoes in a neutral color. Bring jeans and casual pant options.", supplied: "PDI-branded shirts" },
-    { no: 4, name: "Caleb McCoy", wardRef: "serviceMen", role: "Warehouse / truck driver", agency: "Houghton Talent", agent: "Christy Hill", photo: "img/talent-caleb.jpg", profile: "https://resumes.breakdownexpress.com/971155-3309678?email=d39690e3-eb05-4148-8c67-735ab33046f5",
-      wardrobe: "Dark business-casual jeans, khakis or Carhartt-style pants, PDI shirt, clean athletic or casual shoes in a neutral color. Prioritize khaki pants. Bring jeans and casual pant options.", supplied: "PDI-branded shirts and a quarter-zip" },
-    { no: 5, name: "Byron John", wardRef: "contractor1", role: "Customer", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-byron.jpg", profile: "https://resumes.breakdownexpress.com/1345764-7741300?email=a60f823e-29c9-4b90-a1e1-d55685067aae",
-      wardrobe: "Contractor I look: utility work pants, plain neutral work tee or polo, boots, nondescript ballcap. No PDI or other logos, reflective materials, wrinkles, small patterns, rips or stains.", supplied: "" }
+    { no: 1, name: "Costa Johnson", role: "Service / retail", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-costa.jpg", profile: "https://resumes.breakdownexpress.com/1718614-5393547?email=594cbbdb-54c4-4588-8e2c-7e3162987c38",
+      color: "Navy", employee: { look: "Navy PDI polo, light khaki chinos, neutral shoes", alt: "Charcoal polo or medium-wash denim. Black shoe is a reference only; footwear confirmed at fitting.", ref: "costa-employee" }, customer: { look: "Charcoal tee, tan cargo pants, cap and brown boots (talent’s own tee, cap and boots)", alt: "Add the cap for customer coverage.", ref: "costa-customer" } },
+    { no: 2, name: "Casey Nia Wortham", role: "Service / retail", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-casey.jpg", profile: "https://resumes.breakdownexpress.com/1357750-4437767?email=04672856-691f-433e-af6f-56a465b73208",
+      color: "PDI red", employee: { look: "Red PDI polo, black ponte pants, white sneakers (stylist’s Cole Haan; talent’s white sneakers as backup)", alt: "Navy polo with lighter bottoms if available.", ref: "casey-employee" }, customer: { look: "Black athletic top, leggings, black sneakers and crossbody bag (talent’s own top and bag)", alt: "Gray quarter-zip.", ref: "casey-customer" } },
+    { no: 3, name: "Javier Vazquez Jr.", role: "Service / retail", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-javier.jpg", profile: "https://resumes.breakdownexpress.com/1212602-4724468?email=2c7f3a62-7f06-4f8a-95be-1ce788600162",
+      color: "Navy", employee: { look: "Navy PDI polo, gray chinos, black sneakers", alt: "Red PDI polo.", ref: "javier-employee" }, customer: { look: "Gray polo, light khaki chinos, black sneakers", alt: "Cream or brown polo.", ref: "javier-customer" } },
+    { no: 4, name: "Caleb McCoy", role: "Warehouse / driver", agency: "Houghton Talent", agent: "Christy Hill", photo: "img/talent-caleb.jpg", profile: "https://resumes.breakdownexpress.com/971155-3309678?email=d39690e3-eb05-4148-8c67-735ab33046f5",
+      color: "Charcoal", employee: { look: "Charcoal PDI shirt or quarter-zip, khaki utility pants, work boots (talent’s own boots)", alt: "Navy PDI shirt or quarter-zip. Regular work boots are fine.", ref: "caleb-employee" }, customer: { look: "Light blue denim shirt, tan chinos, gray sneakers (talent’s own sneakers)", alt: "", ref: "caleb-customer" } },
+    { no: 5, name: "Byron John", role: "Customer + employee", agency: "AMT Talent", agent: "Kelly Nehmen", photo: "img/talent-byron.jpg", profile: "https://resumes.breakdownexpress.com/1345764-7741300?email=a60f823e-29c9-4b90-a1e1-d55685067aae",
+      color: "PDI red", employee: { look: "Red PDI polo, khaki chinos, belt, neutral footwear (talent’s black boots)", alt: "Charcoal PDI polo; stone chinos.", ref: "byron-employee" }, customer: { look: "Blue Oxford, navy softshell jacket, jeans and brown boots (talent’s own jeans and boots)", alt: "White shirt or alternate jacket.", ref: "byron-customer" } }
   ],
   wardRefs: {
-    serviceMen: { label: "Service / retail man", list: ["img/ward-service-m1.jpg", "img/ward-service-m2.jpg", "img/ward-service-m3.jpg", "img/ward-service-m4.jpg", "img/ward-service-m5.jpg"] },
-    serviceWomen: { label: "Service / retail woman", list: ["img/ward-service-w1.jpg", "img/ward-service-w2.jpg", "img/ward-service-w3.jpg", "img/ward-service-w4.jpg", "img/ward-service-w5.jpg"] },
-    contractor1: { label: "Contractor I", list: ["img/ward-contractor1.jpg"] },
-    contractor2: { label: "Contractor II", list: ["img/ward-contractor2.jpg"] },
-    builder: { label: "Custom Home Builder", list: ["img/ward-builder.jpg"] },
-    diy: { label: "DIY Remodeler", list: ["img/ward-diy.jpg"] }
+    "costa-employee": { label: "Costa Johnson · employee look", list: ["img/look-costa-employee.jpg"] },
+    "costa-customer": { label: "Costa Johnson · customer look", list: ["img/look-costa-customer.jpg"] },
+    "casey-employee": { label: "Casey Nia Wortham · employee look", list: ["img/look-casey-employee.jpg"] },
+    "casey-customer": { label: "Casey Nia Wortham · customer look", list: ["img/look-casey-customer.jpg"] },
+    "javier-employee": { label: "Javier Vazquez Jr. · employee look", list: ["img/look-javier-employee.jpg"] },
+    "javier-customer": { label: "Javier Vazquez Jr. · customer look", list: ["img/look-javier-customer.jpg"] },
+    "caleb-employee": { label: "Caleb McCoy · employee look", list: ["img/look-caleb-employee.jpg"] },
+    "caleb-customer": { label: "Caleb McCoy · customer look", list: ["img/look-caleb-customer.jpg"] },
+    "byron-employee": { label: "Byron John · employee look", list: ["img/look-byron-employee.jpg"] },
+    "byron-customer": { label: "Byron John · customer look", list: ["img/look-byron-customer.jpg"] },
+    "extras-wardrobe": { label: "Additional wardrobe & on-set options", list: ["img/look-extras-wardrobe.jpg"] },
+    "extras-accessories": { label: "Accessories & layering", list: ["img/look-extras-accessories.jpg"] }
   },
-  castingNote: "No speaking roles. All five talent roles are cast.",
+  castingNote: "No speaking roles. All five talent roles are cast. Everyone has an employee look and a customer look; see Wardrobe.",
   wardrobe: {
-    general: "Clean, unwrinkled, no stains, tears, writing or logos. No reflective fabrics or small patterns; solid colors preferred. Bring two wardrobe options to set. PDI-branded clothing and accessories will be provided.",
-    pieces: [
-      ["Top", "Men: pressed, fitted collared polo, tucked in with a belt; PDI logo polo preferred. Women: polo or conservative solid-color blouse in the provided colors."],
-      ["Bottom", "Dark business-casual jeans, khakis or Dockers-style pants. Dresses and skirts no shorter than two inches above the knee."],
-      ["Shoes", "Warehouse: steel-toed shoes. Showroom: closed-toe oxfords, loafers or tidy flats. Counter sales: clean athletic or casual shoes in a neutral color. No neon, high tops or non-PDI logos."],
-      ["Grooming", "Neatly manicured nails, neat hair, minimal jewelry. Cover visible tattoos. Piercings limited to ears and/or one small facial piercing such as a nose stud."],
-      ["Not allowed", "Camouflage, T-shirts, tank tops, shorts, construction or hunting boots (PDI dress code)."]
+    approved: "Approved by PDI on Dec 3, 2026",
+    stylist: "April Davis",
+    palette: [["PDI red", "#b5232b"], ["Navy", "#1d2b48"], ["Charcoal", "#45484e"], ["Khaki", "#c8b48e"], ["Denim", "#7290ad"], ["Stone", "#e3e0d8"]],
+    colorPlan: "Casey and Byron in red, Costa and Javier in navy, Caleb in charcoal.",
+    stagger: "Stagger repeated colors in group scenes; alternate red, navy and charcoal as needed. PDI apparel colors are subject to availability.",
+    extras: [
+      { ref: "extras-wardrobe", title: "Additional wardrobe & on-set options", items: "Brown belt and black reversible belt (shared). Gray quarter-zip (Casey, customer alt). Navy casual jacket (Byron, customer alt). Medium-wash denim (Costa, employee alt).",
+        note: "Quick changes: swap PDI polo colors, add a neutral cap for customer coverage, or change the outer layer." },
+      { ref: "extras-accessories", title: "Accessories & layering", items: "Cream baseball cap and navy baseball cap (customer). White crewneck undershirts (under PDI apparel). Heather gray crewneck tee (customer / contractor alt).",
+        note: "Use neutral caps for customer coverage; rotate colors or remove caps for scene variation." }
     ],
-    customers: [
-      ["Contractor I", "Utility work pants, plain neutral work tee or polo, boots, nondescript ballcap.", "No PDI or other logos, reflective materials, wrinkles, small patterns, rips or stains.", "Byron John (Talent 5)", "contractor1"],
-      ["Contractor II", "Elevated neutral athletic wear (no sweatpants).", "No PDI or other logos, wrinkles, small patterns, rips or stains.", "", "contractor2"],
-      ["Custom Home Builder", "Business casual: jeans, neatly pressed button-down, all-weather jacket.", "No PDI or other logos, reflective materials, wrinkles, small patterns, rips or stains.", "", "builder"],
-      ["DIY Remodeler", "Elevated neutral athletic wear (leggings, fitted top or jacket). Optional crossbody purse.", "No PDI or other logos, wrinkles, reflective materials, small patterns, rips or stains.", "", "diy"]
-    ],
-    customerRule: "PDI employees will act as customers, so we need a variety of sizes. Stick to a neutral palette: navy, charcoal, grey, khaki and white."
+    rules: [
+      "Keep logos and reflective details out of frame.",
+      "Keep undershirts discreet beneath PDI apparel.",
+      "The gray tee is for customer coverage, not the employee uniform.",
+      "ALT pieces are optional alternatives available on set."
+    ]
   },
   docs: [
-    ["PDI 2026 Talent, Wardrobe & Photography v2", "Ammunition · 13 pp · talent wardrobe selections, customer looks", "confirmed"],
-    ["PDI 2026 Wardrobe and Photography Recos (v1)", "Ammunition · 17 pp · photographer, wardrobe, casting", "confirmed"],
+    ["PDI Wardrobe – Client Review (Dec 2 uniform)", "April Davis · 8 pp · approved by PDI Dec 3 · current wardrobe", "confirmed"],
+    ["PDI 2026 Talent, Wardrobe & Photography v2", "Ammunition · 13 pp · wardrobe superseded by the approved Dec 2 deck", "confirmed"],
+    ["PDI 2026 Wardrobe and Photography Recos (v1)", "Ammunition · 17 pp · photographer, casting; wardrobe superseded", "confirmed"],
     ["PDI B2B Production Shot List – Talent Selections", "Ammunition · 1 p · cast and role for every shot", "confirmed"],
     ["PDI B2B Shot List", "Ammunition · Google Slides · video priorities + reference images", "confirmed", "https://docs.google.com/presentation/d/12EkScJ4FWiiC2CxMEgMLQumo0mk2AJUM-dQxEFDwAeg/edit?slide=id.g3d282e93741_0_3298#slide=id.g3d282e93741_0_3298"],
     ["Photoshoot Trade Shot List v3", "PDI · 6 pp · Lawrenceville stills", "confirmed"],
@@ -503,31 +534,34 @@ const sections = [
           ${c.no ? `<div class="eyebrow">Talent ${c.no}</div>` : ""}
           <h3>${esc(c.name)}</h3>
           <dl class="kv"><dt>Role</dt><dd>${esc(c.role)}</dd><dt>Agency</dt><dd>${esc(c.agency)}</dd>${c.agent ? `<dt>Agent</dt><dd>${esc(c.agent)}</dd>` : ""}</dl>
-          ${c.wardrobe ? `<div class="castward"><strong>Wardrobe</strong><p>${esc(c.wardrobe)}</p>${c.supplied ? `<p class="supplied">PDI supplies: ${esc(c.supplied)}</p>` : ""}</div>` : ""}
+          ${c.employee ? `<div class="castward"><strong>Wardrobe <span class="swatchdot" style="--c:${(P.wardrobe.palette.find(p => p[0] === c.color) || [0, "#999"])[1]}"></span><span class="sec-note">${esc(c.color)}</span></strong><p><b>Employee:</b> ${esc(c.employee.look)}</p><p><b>Customer:</b> ${esc(c.customer.look)}</p></div>` : ""}
           ${c.profile ? `<a href="${esc(c.profile)}" target="_blank" rel="noopener">View casting profile ↗</a>` : ""}
         </div>
       </article>`).join("")}</div>
     <h3 style="font-size:15px;margin:22px 0 8px">Casting</h3>
     ${table(["Talent", "Persona", "Casting spec", "Cast", "Status"], P.talent.map(t => [esc(t[0]), esc(t[1]), esc(t[2]), `<strong>${esc(t[3])}</strong>`, pill(t[4])]))}
     <div class="callout" style="margin-top:14px">${esc(P.castingNote)}</div>`],
-  ["wardrobe", "Wardrobe", () => `
-    <p style="margin:0 0 14px;max-width:65ch">${esc(P.wardrobe.general)}</p>
-    <h3 style="font-size:15px;margin-bottom:8px">Talent wardrobe selections</h3>
+  ["wardrobe", "Wardrobe", () => {
+    const W = P.wardrobe;
+    const sw = name => (W.palette.find(p => p[0] === name) || [0, "#999"])[1];
+    const look = (c, kind) => { const L = c[kind], g = P.wardRefs[L.ref];
+      return `<div class="look"><div class="looktop"><span class="lookkind ${kind}">${kind === "employee" ? (c.no === 4 ? "Employee / driver" : "Employee") : "Customer"}</span></div>
+        <p class="lookdesc">${esc(L.look)}</p>${L.alt ? `<p class="lookalt"><span>ALT</span>${esc(L.alt)}</p>` : ""}
+        <button type="button" class="ref ward lookimg" data-wg="${L.ref}" data-i="0" aria-label="Open ${esc(g.label)}"><img src="${g.list[0]}" alt="${esc(g.label)}" loading="lazy"></button></div>`; };
+    return `
+    <div class="approved"><span class="pill confirmed">Approved</span><span>${esc(W.approved)} · Styled by ${esc(W.stylist)}</span></div>
+    <div class="palette">${W.palette.map(([n, c]) => `<span class="sw"><i style="background:${c}"></i>${esc(n)}</span>`).join("")}</div>
+    <div class="callout" style="margin:12px 0 18px"><strong>PDI color plan:</strong> ${esc(W.colorPlan)} ${esc(W.stagger)}</div>
     <div class="wardlist">${[...P.cast].sort((a, b) => a.no - b.no).map(c => `
-      <div class="wardrow">
-        <div class="wardtext">
-          <div class="eyebrow">Talent ${c.no} · ${esc(c.role)}</div>
-          <h3>${esc(c.name)}</h3>
-          <p>${esc(c.wardrobe)}</p>
-          ${c.supplied ? `<p class="supplied">PDI supplies: ${esc(c.supplied)}</p>` : ""}
-        </div>
-        <div><div class="refs-label">Wardrobe references</div>${wardStrip(c.wardRef)}</div>
+      <div class="wardperson">
+        <div class="wardhead"><img src="${esc(c.photo)}" alt="" class="mini"><div><div class="eyebrow">Talent ${c.no} · ${esc(c.role)}</div><h3>${esc(c.name)}</h3></div><span class="colorchip"><i style="background:${sw(c.color)}"></i>PDI ${esc(c.color.replace("PDI ", ""))}</span></div>
+        <div class="looks">${look(c, "employee")}${look(c, "customer")}</div>
       </div>`).join("")}</div>
-    <h3 style="font-size:15px;margin:22px 0 8px">PDI employee dress code</h3>
-    ${table(["", "Guideline"], P.wardrobe.pieces.map(w => [`<strong>${esc(w[0])}</strong>`, esc(w[1])]))}
-    <h3 style="font-size:15px;margin:20px 0 4px">Customer personas</h3>
-    <p class="sec-note" style="margin:0 0 10px">${esc(P.wardrobe.customerRule)}</p>
-    <div class="grid2">${P.wardrobe.customers.map((c, i) => `<div class="box persona">${c[4] ? `<button type="button" class="ref ward personaimg" data-wg="${c[4]}" data-i="0" aria-label="Open ${esc(c[0])} wardrobe reference"><img src="${P.wardRefs[c[4]].list[0]}" alt="${esc(c[0])} wardrobe reference" loading="lazy"></button>` : ""}<div><div class="eyebrow">0${i + 1}</div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="sec-note">${esc(c[2])}</p>${c[3] ? `<p><span class="chip">${esc(c[3])}</span></p>` : ""}</div></div>`).join("")}</div>`],
+    <h3 style="font-size:15px;margin:22px 0 8px">Shared pieces & accessories</h3>
+    <div class="grid2">${W.extras.map(x => `<div class="box"><h3>${esc(x.title)}</h3><button type="button" class="ref ward lookimg" data-wg="${x.ref}" data-i="0" aria-label="Open ${esc(x.title)}"><img src="${P.wardRefs[x.ref].list[0]}" alt="${esc(x.title)}" loading="lazy"></button><p>${esc(x.items)}</p><p class="sec-note">${esc(x.note)}</p></div>`).join("")}</div>
+    <h3 style="font-size:15px;margin:22px 0 8px">On-set rules</h3>
+    <ul class="rules">${W.rules.map(r => `<li>${esc(r)}</li>`).join("")}</ul>`;
+  }],
   ["crew", "Crew", () => `
     ${table(["Dept", "Role", "Who", "Status"], P.crew.map(c => [esc(c[0]), esc(c[1]), v(c[2]), pill(c[3])]))}
     <div class="callout" style="margin-top:14px"><strong>Scott Lowden:</strong> ${esc(P.photographerNote)}</div>`],
@@ -551,7 +585,9 @@ const inShot = (x, who) => { const a = P.assign[x[1]]; return !!a && [a.d, a.e, 
 function castCell(x) {
   const a = P.assign[x[1]];
   if (!a) return `<span class="sec-note">${esc(x[2])}</span>`;
-  const chip = (n, role, cls) => `<span class="castchip ${cls}${n === slP ? " me" : ""}" title="${esc(fullName(n))} · ${role}"><b>${esc(n)}</b>${role}</span>`;
+  const chip = (n, role, cls) => { const c = P.cast.find(k => k.name.split(" ")[0] === n); const L = c && (role === "Customer" ? c.customer : role === "Background" ? null : c.employee);
+    const dot = c && (role === "Employee" || role === "Driver") ? `<i class="cdot" style="background:${(P.wardrobe.palette.find(p => p[0] === c.color) || [0, "#999"])[1]}"></i>` : "";
+    return `<span class="castchip ${cls}${n === slP ? " me" : ""}" title="${esc(fullName(n))} · ${role}${L ? " · " + esc(L.look) : ""}"><b>${dot}${esc(n)}</b>${role}</span>`; };
   return `<div class="castcell">${a.d ? chip(a.d, "Driver", "drv") : ""}${a.e ? chip(a.e, "Employee", "emp") : ""}${a.c ? chip(a.c, "Customer", "cus") : ""}${(a.bg || []).map(n => chip(n, "Background", "bg")).join("")}</div>`;
 }
 function renderShots() {
